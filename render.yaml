@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: yoto-engineering-website
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 3 --timeout 120 app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SITE_URL
+        value: https://yoto-engineering-website.onrender.com
+      - key: PYTHON_VERSION
+        value: "3.12.4"

@@ -1,0 +1,40 @@
+{# ---------- Reusable component macros ---------- #}
+
+{% macro icon(name) %}<i data-lucide="{{ name }}"></i>{% endmacro %}
+
+{% macro feature_card(item) %}
+<div class="feature reveal">
+    <div class="feature__icon">{{ icon(item.icon) }}</div>
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.desc }}</p>
+</div>
+{% endmacro %}
+
+{% macro product_card(p) %}
+<div class="product-card reveal">
+    <div class="product-card__img">
+        <img src="{{ url_for('static', filename='images/' ~ p.image) }}" alt="{{ p.title }}" loading="lazy">
+    </div>
+    <div class="product-card__body">
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+        <ul class="spec-list">
+            {% for k, v in p.specs %}
+            <li><span class="k">{{ k }}</span><span class="v">{{ v }}</span></li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endmacro %}
+
+{% macro page_hero(title, subtitle, crumb, bg='images/facility/floor-2.jpg') %}
+<section class="page-hero">
+    <div class="page-hero__bg" style="background-image:url('{{ url_for('static', filename=bg) }}')"></div>
+    <div class="page-hero__overlay"></div>
+    <div class="container-x page-hero__inner">
+        <div class="crumbs"><a href="{{ url_for('home') }}">Home</a> &nbsp;/&nbsp; <span>{{ crumb }}</span></div>
+        <h1>{{ title }}</h1>
+        <p>{{ subtitle }}</p>
+    </div>
+</section>
+{% endmacro %}

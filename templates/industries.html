@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, feature_card, page_hero %}
+{% block content %}
+
+{{ page_hero('Industries Served',
+   'Precision components and assemblies trusted across eight demanding sectors — from compressors and hydraulics to aerospace, energy and robotics.',
+   'Industries', 'images/facility/floor-1.jpg') }}
+
+<section class="section">
+    <div class="container-x">
+        <div class="head-block">
+            <span class="eyebrow">Sectors We Support</span>
+            <h2>Engineered parts for industries that cannot compromise on quality</h2>
+            <p class="lead">The sectors below are representative of the markets YOTO serves through precision machining, casting, fabrication and product development. Each draws on the same disciplined quality system and global supply backbone.</p>
+        </div>
+        <div class="grid grid-4">
+            {% for i in industries %}{{ feature_card(i) }}{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Why customers choose YOTO across sectors -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="split">
+            <div>
+                <span class="eyebrow">Cross-Sector Strength</span>
+                <h2>One capability base, many applications</h2>
+                <p class="lead">Whether the end product is a compressor, a locomotive oil pump or a robotic sub-assembly, the underlying needs are the same: tight tolerances, traceable quality and dependable delivery.</p>
+                <div class="grid grid-2" style="margin-top:1.8rem">
+                    <div class="feature reveal"><div class="feature__icon">{{ icon('shield') }}</div><h3 style="font-size:1.1rem">Traceable Quality</h3><p>ISO 9001 discipline with CMM-led inspection on every critical characteristic.</p></div>
+                    <div class="feature reveal"><div class="feature__icon">{{ icon('settings') }}</div><h3 style="font-size:1.1rem">Material Range</h3><p>Ferrous, non-ferrous, stainless, bronze and aluminium across cast and wrought forms.</p></div>
+                    <div class="feature reveal"><div class="feature__icon">{{ icon('globe') }}</div><h3 style="font-size:1.1rem">Global Delivery</h3><p>USA and Europe warehousing with CIF / FOB / DDP incoterm flexibility.</p></div>
+                    <div class="feature reveal"><div class="feature__icon">{{ icon('lightbulb') }}</div><h3 style="font-size:1.1rem">Co-Development</h3><p>Concept-to-launch engineering support for new and re-sourced programs.</p></div>
+                </div>
+            </div>
+            <div class="split__media frame">
+                <img src="{{ url_for('static', filename='images/facility/machine-turn.jpg') }}" alt="Precision turning for multiple industries">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+    <div class="container-x">
+        <div class="cta-band">
+            <span class="eyebrow on-dark" style="color:#D5EAF2">Your Sector Not Listed?</span>
+            <h2>If it needs precision, we should talk</h2>
+            <p>Share your drawings or requirements and our engineering team will assess feasibility, tooling and a delivery plan.</p>
+            <a href="{{ url_for('contact') }}" class="btn-x btn-primary-x" style="margin-top:1.4rem">Discuss Your Application {{ icon('arrow-right') }}</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, feature_card, page_hero %}
+{% block content %}
+
+{{ page_hero('Services',
+   'Right technology selection across machining, finishing, heat treatment, inspection, fabrication, assembly and engineering.',
+   'Services', 'images/facility/machine-mill.jpg') }}
+
+<section class="section">
+    <div class="container-x">
+        <div class="head-block">
+            <span class="eyebrow">Capabilities</span>
+            <h2>Process breadth from raw material to qualified finished part</h2>
+            <p class="lead">In-house infrastructure spans machining, inspection and tooling — enabling end-to-end part delivery.</p>
+        </div>
+        <div class="grid grid-4">
+            {% for s in services %}{{ feature_card(s) }}{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- NPD process -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">R&amp;D and Manufacturing Engineering</span>
+            <h2 class="mx-auto-narrow">Engineering discipline from concept to production launch</h2>
+        </div>
+        <div class="steps">
+            {% for st in npd_process %}
+            <div class="step reveal">
+                <div class="step__no">{{ st.no }}</div>
+                <h4>{{ st.title }}</h4>
+                <p>{{ st.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="grid grid-4" style="margin-top:2.5rem">
+            <div class="feature reveal"><div class="feature__icon">{{ icon('pen-tool') }}</div><h3 style="font-size:1.1rem">CAD / CAM / CAE</h3><p>3D modeling and Mastercam programming.</p></div>
+            <div class="feature reveal"><div class="feature__icon">{{ icon('clipboard-check') }}</div><h3 style="font-size:1.1rem">APQP Governance</h3><p>Stage-gate reviews and risk mitigation.</p></div>
+            <div class="feature reveal"><div class="feature__icon">{{ icon('users') }}</div><h3 style="font-size:1.1rem">Program Management</h3><p>Single point of contact for the customer.</p></div>
+            <div class="feature reveal"><div class="feature__icon">{{ icon('settings') }}</div><h3 style="font-size:1.1rem">Manufacturing Engineering</h3><p>Process planning, fixturing and tooling.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Assembly & testing -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Assembly &amp; Testing</span>
+            <h2 class="mx-auto-narrow">Cleaning, conditioning and functional validation</h2>
+        </div>
+        <div class="grid grid-3">
+            <div class="feature reveal"><div class="feature__icon">{{ icon('droplets') }}</div><h3>Ultrasonic Cleaning</h3><p>Component cleanliness before assembly — critical for hydraulic, pneumatic and high-precision components.</p></div>
+            <div class="feature reveal"><div class="feature__icon">{{ icon('thermometer') }}</div><h3>Hot Air Oven</h3><p>Controlled heating and drying for process stability across adhesives, coatings and pre-assembly steps.</p></div>
+            <div class="feature reveal"><div class="feature__icon">{{ icon('activity') }}</div><h3>Fluid-Flow Testing</h3><p>Validates flow, pressure and leak performance before shipment.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section section--dark">
+    <div class="container-x">
+        <div class="split" style="align-items:center">
+            <div>
+                <span class="eyebrow on-dark">Single Source</span>
+                <h2>One partner across manufacturing, engineering and supply chain</h2>
+                <p class="lead">Easier to launch and scale customer programs — from prototype to production ramp.</p>
+            </div>
+            <div style="text-align:right">
+                <a href="{{ url_for('contact') }}" class="btn-x btn-primary-x">Talk to Engineering {{ icon('arrow-right') }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero %}
+{% block content %}
+
+{{ page_hero('Certifications',
+   'Independently audited quality credentials that give customers confidence from first article to volume supply.',
+   'Certifications', 'images/facility/measure-height.jpg') }}
+
+<!-- Certificate cards -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block">
+            <span class="eyebrow">Accreditations</span>
+            <h2>Certified quality you can audit</h2>
+            <p class="lead">YOTO operates a formal quality management system with documented procedures, internal audits and external certification — proof is available on request for customer assurance.</p>
+        </div>
+        {% for c in certifications %}
+        <div class="split" style="align-items:center">
+            <div class="split__media frame">
+                <img src="{{ url_for('static', filename='images/' ~ c.image) }}" alt="{{ c.title }} certificate">
+            </div>
+            <div>
+                <span class="pill">Certified</span>
+                <h2 style="margin-top:.7rem">{{ c.title }}</h2>
+                <p class="lead">{{ c.desc }}</p>
+                <div class="policy-card" style="margin-top:1.2rem">
+                    <h3>Certifying Body</h3>
+                    <p>{{ c.body }}</p>
+                </div>
+                <div class="policy-card">
+                    <h3>Certified Entity</h3>
+                    <p>{{ c.entity }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- What certification means -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">What This Means for You</span>
+            <h2 class="mx-auto-narrow">Certification is the floor, not the ceiling</h2>
+        </div>
+        <div class="grid grid-4">
+            {% for q in qa_system %}
+            <div class="feature reveal">
+                <div class="feature__icon">{{ icon('shield') }}</div>
+                <h3 style="font-size:1.1rem">{{ q.title }}</h3>
+                <p>{{ q.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+    <div class="container-x">
+        <div class="cta-band">
+            <span class="eyebrow on-dark" style="color:#D5EAF2">Need Documentation?</span>
+            <h2>Request certificates, PPAP or inspection reports</h2>
+            <p>We can share certification copies and quality documentation to support your supplier qualification and audit process.</p>
+            <a href="{{ url_for('contact') }}" class="btn-x btn-primary-x" style="margin-top:1.4rem">Request Documentation {{ icon('arrow-right') }}</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

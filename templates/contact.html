@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero %}
+{% block content %}
+
+{{ page_hero('Contact Us',
+   'Offices in Mumbai and Kolhapur with global customer support. Tell us about your part and we will get back to you quickly.',
+   'Contact', 'images/facility/office.jpg') }}
+
+<section class="section">
+    <div class="container-x">
+        <div class="contact-grid">
+
+            <!-- Form -->
+            <div>
+                <span class="eyebrow">Request a Quote</span>
+                <h2>Tell us about your requirement</h2>
+                <p class="lead">Share your part details, drawings or program needs. Required fields are marked <span style="color:var(--amber)">*</span>.</p>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, msg in messages %}
+                        <div class="flash {{ category }}">{{ msg }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="form-card">
+                    <form method="POST" action="{{ url_for('contact') }}" novalidate>
+                        <div class="field">
+                            <label for="name">Name <span class="req">*</span></label>
+                            <input type="text" id="name" name="name" value="{{ form.name or '' }}" placeholder="Your full name" required>
+                        </div>
+                        <div class="field">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company" value="{{ form.company or '' }}" placeholder="Your organization">
+                        </div>
+                        <div class="field">
+                            <label for="email">Email <span class="req">*</span></label>
+                            <input type="email" id="email" name="email" value="{{ form.email or '' }}" placeholder="you@company.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" value="{{ form.phone or '' }}" placeholder="Include country code">
+                        </div>
+                        <div class="field">
+                            <label for="message">Message <span class="req">*</span></label>
+                            <textarea id="message" name="message" placeholder="Tell us about the part, quantity, material and timeline" required>{{ form.message or '' }}</textarea>
+                        </div>
+                        <button type="submit" class="btn-x btn-primary-x" style="width:100%">Send Message {{ icon('arrow-right') }}</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Info + offices -->
+            <div>
+                <span class="eyebrow">Reach Us Directly</span>
+                <h2>Offices & support</h2>
+
+                <div class="info-row">
+                    {{ icon('mail') }}
+                    <div>
+                        <h4>Email</h4>
+                        <p><a href="mailto:{{ company.email }}" style="color:var(--teal)">{{ company.email }}</a></p>
+                    </div>
+                </div>
+                <div class="info-row">
+                    {{ icon('globe') }}
+                    <div>
+                        <h4>Website</h4>
+                        <p><a href="{{ company.url }}" style="color:var(--teal)" rel="noopener" target="_blank">{{ company.website }}</a></p>
+                    </div>
+                </div>
+                {% for o in offices %}
+                <div class="info-row">
+                    {{ icon('map-pin') }}
+                    <div>
+                        <h4>{{ o.name }}</h4>
+                        <p>{{ o.address }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Maps -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Find Us</span>
+            <h2 class="mx-auto-narrow">Mumbai head office & Kolhapur manufacturing</h2>
+        </div>
+        <div class="grid grid-2">
+            {% for o in offices %}
+            <div class="map-embed">
+                <h4 style="font-family:var(--font-display);margin-bottom:.8rem">{{ o.name }}</h4>
+                <iframe
+                    src="https://maps.google.com/maps?q={{ o.lat }},{{ o.lng }}&z=13&output=embed"
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    title="Map of {{ o.name }}"></iframe>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Team contacts -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Key Contacts</span>
+            <h2 class="mx-auto-narrow">Talk to the right person</h2>
+        </div>
+        <div class="grid grid-3">
+            {% for m in team %}
+            <div class="team-card reveal">
+                <div class="avatar">{{ m.initials }}</div>
+                <h4>{{ m.name }}</h4>
+                <div class="role">{{ m.role }}</div>
+                <a href="mailto:{{ m.email }}" class="btn-x btn-ghost-x" style="padding:.5rem 1rem;font-size:.82rem;margin-top:.8rem">{{ icon('mail') }} Email</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

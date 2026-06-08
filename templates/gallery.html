@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero %}
+{% block content %}
+
+{{ page_hero('Gallery',
+   'A visual portfolio of precision castings, machined components, gears, shafts and assemblies — straight from the YOTO floor.',
+   'Gallery', 'images/facility/floor-2.jpg') }}
+
+<section class="section">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Work in Focus</span>
+            <h2 class="mx-auto-narrow">Precision parts and processes in detail</h2>
+            <p class="lead">Tap any image to view it full size. Use the arrow keys or on-screen controls to browse.</p>
+        </div>
+        <div class="gallery-grid">
+            {% for img in gallery %}
+            <div class="g-item reveal" data-lightbox="{{ url_for('static', filename='images/' ~ img) }}">
+                <img src="{{ url_for('static', filename='images/' ~ img) }}" alt="YOTO precision component {{ loop.index }}" loading="lazy">
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="cta-band">
+            <span class="eyebrow on-dark" style="color:#D5EAF2">Like What You See?</span>
+            <h2>Let us quote your component</h2>
+            <p>Send your drawings and we will return a structured cost, feasibility and delivery proposal through our FastQuote workflow.</p>
+            <a href="{{ url_for('contact') }}" class="btn-x btn-primary-x" style="margin-top:1.4rem">Request a Quote {{ icon('arrow-right') }}</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

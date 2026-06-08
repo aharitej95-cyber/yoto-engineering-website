@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, product_card, page_hero %}
+{% block content %}
+
+{{ page_hero('Products',
+   'Multi-material precision parts — castings, machined components, gears, shafts, fabrication and engineered-to-order products.',
+   'Products', 'images/gallery/g54.jpg') }}
+
+<section class="section">
+    <div class="container-x">
+        <div class="head-block">
+            <span class="eyebrow">Portfolio</span>
+            <h2>Representative parts demonstrate our breadth</h2>
+            <p class="lead">Cast and machined components delivered with machining, inspection and global logistics. A full appendix portfolio is available for technical review.</p>
+        </div>
+        <div class="grid grid-3">
+            {% for p in products %}{{ product_card(p) }}{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Casting capability detail -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Casting Solutions for Global Markets</span>
+            <h2 class="mx-auto-narrow">A ferrous and non-ferrous casting network</h2>
+            <p class="lead">Low-, medium- and high-mix casting programs — managed by YOTO from sourcing through machined delivery.</p>
+        </div>
+        <div class="grid grid-3">
+            <div class="feature reveal">
+                <div class="feature__icon">{{ icon('box') }}</div>
+                <h3>Materials</h3>
+                <p>Grey cast iron (GCI) · SG / ductile iron · Steel alloy · Aluminium alloys · Bronze alloys · Pressure die-casting alloys.</p>
+            </div>
+            <div class="feature reveal">
+                <div class="feature__icon">{{ icon('flame') }}</div>
+                <h3>Processes</h3>
+                <p>Investment casting · Centrifugal · Green sand · No-bake · Shell molding · Gravity die casting.</p>
+            </div>
+            <div class="feature reveal">
+                <div class="feature__icon">{{ icon('scale') }}</div>
+                <h3>Weight Range</h3>
+                <p><strong style="color:var(--teal);font-size:1.3rem;font-family:var(--font-display)">0.04 kg – 1,000 kg</strong><br>From small precision castings to heavy industrial parts.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Hard turned callout -->
+<section class="section">
+    <div class="container-x">
+        <div class="split">
+            <div class="split__media frame">
+                <img src="{{ url_for('static', filename='images/gallery/g134.jpg') }}" alt="Precision hard-turned components">
+            </div>
+            <div>
+                <span class="eyebrow">Precision Machining Portfolio</span>
+                <h2>Hard-turned to 56–60 HRc</h2>
+                <p class="lead">Multi-material precision parts from bar stock, extrusion, turn-mill and milling — in EN31, 20MnCr6, 102Cr6 and more.</p>
+                <ul class="spec-list" style="border-top:2px solid var(--line);max-width:480px">
+                    <li><span class="k">Materials</span><span class="v">EN31 · SS · Brass · Aluminium</span></li>
+                    <li><span class="k">Hard turned</span><span class="v">56 – 60 HRc</span></li>
+                    <li><span class="k">Precision</span><span class="v">Down to 2 µm</span></li>
+                    <li><span class="k">Forms</span><span class="v">Shafts · Housings · Bushes · Rings</span></li>
+                </ul>
+                <a href="{{ url_for('gallery') }}" class="btn-x btn-teal-x" style="margin-top:1.4rem">See the Gallery {{ icon('arrow-right') }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="cta-band reveal">
+            <h2>Looking for a specific component?</h2>
+            <p>Send us your drawing or sample and our team will assess feasibility, tooling and lead time.</p>
+            <a href="{{ url_for('contact') }}" class="btn-x btn-primary-x" style="margin-top:1.2rem">Request a Quote {{ icon('arrow-right') }}</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

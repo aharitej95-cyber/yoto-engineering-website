@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, feature_card, page_hero %}
+{% block content %}
+
+{{ page_hero('Careers at YOTO',
+   'Join a fast-growing precision engineering company where capacity is more than doubling and careers grow with it.',
+   'Careers', 'images/facility/office.jpg') }}
+
+<!-- Why join -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block">
+            <span class="eyebrow">Why YOTO</span>
+            <h2>Build precision parts — and a precision career</h2>
+            <p class="lead">We pair the energy of a growing company with the discipline of an ISO 9001 quality culture. If you care about getting the details right, you will fit in here.</p>
+        </div>
+        <div class="grid grid-3">
+            {% for v in values %}{{ feature_card(v) }}{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Open roles -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Current Openings</span>
+            <h2 class="mx-auto-narrow">Roles across manufacturing, quality, engineering and sales</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1rem;max-width:880px;margin:0 auto">
+            {% for o in openings %}
+            <div class="opening reveal">
+                <div>
+                    <h4>{{ o.title }}</h4>
+                    <div class="meta" style="margin-top:.5rem">
+                        <span class="tag-soft">{{ icon('map-pin') }} {{ o.location }}</span>
+                        <span class="tag-soft">{{ o.type }}</span>
+                        <span class="tag-soft">{{ o.dept }}</span>
+                    </div>
+                </div>
+                <a href="{{ url_for('contact') }}" class="btn-x btn-teal-x" style="padding:.6rem 1.2rem;font-size:.85rem">Apply {{ icon('arrow-right') }}</a>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="center" style="margin-top:2rem;color:var(--steel)">Don't see your role? We are always glad to hear from talented engineers and operators.</p>
+    </div>
+</section>
+
+<!-- Apply CTA -->
+<section class="section">
+    <div class="container-x">
+        <div class="cta-band">
+            <span class="eyebrow on-dark" style="color:#D5EAF2">How to Apply</span>
+            <h2>Send us your CV</h2>
+            <p>Use the contact form and mention the role you are interested in, or email your CV directly. Our team reviews every application.</p>
+            <a href="{{ url_for('contact') }}" class="btn-x btn-primary-x" style="margin-top:1.4rem">Apply Through Contact {{ icon('arrow-right') }}</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

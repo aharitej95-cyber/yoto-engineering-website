@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, feature_card, product_card %}
+{% block content %}
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+    <div class="hero__bg" style="background-image:url('{{ url_for('static', filename='images/facility/hero-floor.jpg') }}')"></div>
+    <div class="hero__overlay"></div>
+    <div class="container-x hero__inner">
+        <div class="hero__brand reveal">YOTO Engineering Solutions</div>
+        
+        <h1 class="reveal">Precision components,<br><span class="accent">engineered</span> for global manufacturers.</h1>
+        <p class="hero__sub reveal">{{ company.pitch }} — connecting precision manufacturing, engineering services and global supply support in one disciplined team.</p>
+        <div class="hero__tags reveal">
+            <span class="hero__tag">Precision Machined Parts</span>
+            <span class="hero__tag">Pump &amp; Motor Assemblies</span>
+            <span class="hero__tag">ISO 9001 · TUV SUD</span>
+        </div>
+        <div class="hero__actions reveal">
+            <a href="{{ url_for('products') }}" class="btn-x btn-primary-x">Explore Products {{ icon('arrow-right') }}</a>
+            <a href="{{ url_for('contact') }}" class="btn-x btn-ghost-x on-dark">Request a Quote</a>
+        </div>
+    </div>
+    <div class="hero__since"><b>2018</b><span>Since</span></div>
+</section>
+
+<!-- ===================== STAT STRIP ===================== -->
+<section class="stat-strip">
+    <div class="container-x">
+        <div class="stat-grid">
+            {% for s in stats %}
+            <div class="stat-cell">
+                <div class="stat-num">
+                    {% if s.prefix %}<span class="u">{{ s.prefix }}</span>{% endif %}<span data-target="{{ s.value }}" data-decimals="{{ s.decimals|default(0) }}">0</span>{% if s.suffix %}<span class="u">{{ s.suffix }}</span>{% endif %}
+                </div>
+                <div class="stat-label">{{ s.label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===================== WHO WE ARE ===================== -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Who We Are</span>
+            <h2 class="mx-auto-narrow">A specialist precision engineering partner with global reach from India</h2>
+            <p class="lead">Eight years of focused growth — from a sourcing company into an integrated precision engineering and manufacturing partner. Four capabilities work as one for our customers.</p>
+        </div>
+        <div class="grid grid-4">
+            {% for v in verticals %}{{ feature_card(v) }}{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===================== PRODUCTS PREVIEW ===================== -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block">
+            <span class="eyebrow">Product Evidence</span>
+            <h2>From castings to engineered-to-order products</h2>
+            <p class="lead">Casting, machining and new product development — delivered with inspection and global logistics.</p>
+        </div>
+        <div class="grid grid-3">
+            {% for p in products %}{{ product_card(p) }}{% endfor %}
+        </div>
+        <div class="text-center" style="margin-top:2.5rem">
+            <a href="{{ url_for('products') }}" class="btn-x btn-teal-x">View Full Portfolio {{ icon('arrow-right') }}</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== VALUE PROPOSITION ===================== -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Value Proposition</span>
+            <h2 class="mx-auto-narrow">Three measurable benefits, one integrated partner</h2>
+        </div>
+        <div class="grid grid-3">
+            {% for v in value_props %}
+            <div class="reveal">
+                <div class="vprop">
+                    <div class="feature__icon" style="margin-bottom:1rem">{{ icon(v.icon) }}</div>
+                    <h3>{{ v.title }}</h3>
+                    <p style="color:var(--steel)">{{ v.desc }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===================== TRUST / INDUSTRIES STRIP ===================== -->
+<section class="section trust">
+    <div class="container-x">
+        <p class="trust__title">Trusted across eight industries — USA · Europe · Asia</p>
+        <div class="trust__grid">
+            {% for i in industries %}
+            <div class="trust__cell reveal">{{ icon(i.icon) }} {{ i.title }}</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===================== SERVICES PREVIEW ===================== -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">How We Operate</span>
+            <h2 class="mx-auto-narrow">End-to-end capability under one roof</h2>
+            <p class="lead">Right technology selection across machining, finishing, heat treatment and inspection.</p>
+        </div>
+        <div class="grid grid-4">
+            {% for s in services %}{{ feature_card(s) }}{% endfor %}
+        </div>
+        <div class="text-center" style="margin-top:2.5rem">
+            <a href="{{ url_for('services') }}" class="btn-x btn-ghost-x">All Services {{ icon('arrow-right') }}</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== JOURNEY TIMELINE ===================== -->
+<section class="section section--dark">
+    <div class="container-x">
+        <div class="split">
+            <div>
+                <span class="eyebrow on-dark">Our Journey</span>
+                <h2>From sourcing company to integrated engineering partner</h2>
+                <p class="lead">Year-on-year revenue growth backed by capability, infrastructure and certification milestones.</p>
+                <a href="{{ url_for('about') }}" class="btn-x btn-primary-x" style="margin-top:1rem">Read Our Story {{ icon('arrow-right') }}</a>
+            </div>
+            <div class="timeline">
+                {% for t in timeline %}
+                <div class="tl-item reveal">
+                    <div class="tl-year">{{ t.year }}</div>
+                    <h4>{{ t.title }}</h4>
+                    <p>{{ t.desc }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="section section--dark" style="background:var(--graphite-2)">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow on-dark" style="display:block">In Their Words</span>
+            <h2>Why customers choose YOTO</h2>
+        </div>
+        <div class="tcarousel">
+            {% for t in testimonials %}
+            <div class="tslide {{ 'active' if loop.first }}">
+                <blockquote>{{ t.quote }}</blockquote>
+                <cite>
+                    <span class="tname">{{ t.name }}</span><br>
+                    <span class="trole">{{ t.role }}</span>
+                </cite>
+            </div>
+            {% endfor %}
+            <div class="tdots">
+                {% for t in testimonials %}
+                <button class="tdot {{ 'active' if loop.first }}" aria-label="Testimonial {{ loop.index }}"></button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="section">
+    <div class="container-x">
+        <div class="cta-band reveal">
+            <div class="split" style="align-items:center">
+                <div>
+                    <h2>Have a drawing or an RFQ ready?</h2>
+                    <p>Our FastQuote workflow turns customer RFQs into structured, costed proposals — with feasibility, tooling and delivery in one view.</p>
+                </div>
+                <div style="text-align:right">
+                    <a href="{{ url_for('contact') }}" class="btn-x btn-primary-x">Request a Quote {{ icon('arrow-right') }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, feature_card, page_hero %}
+{% block content %}
+
+{{ page_hero('About YOTO Engineering Solutions',
+   'A specialist precision engineering partner with global reach from India — manufacturing, engineering and supply chain working as one.',
+   'About Us', 'images/facility/floor-1.jpg') }}
+
+<!-- Organisation snapshot -->
+<section class="section">
+    <div class="container-x">
+        <div class="split">
+            <div>
+                <span class="eyebrow">Organization Snapshot</span>
+                <h2>Eight years of focused growth</h2>
+                <p class="lead">{{ company.intro }} Founded in {{ company.founded }}, YOTO has grown from a sourcing company into an integrated precision engineering and manufacturing partner serving global manufacturers.</p>
+                <div class="grid grid-2" style="margin-top:1.8rem">
+                    {% for v in verticals %}{{ feature_card(v) }}{% endfor %}
+                </div>
+            </div>
+            <div class="split__media frame">
+                <img src="{{ url_for('static', filename='images/facility/floor-2.jpg') }}" alt="YOTO precision manufacturing floor">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stat-strip section" style="padding-top:0;padding-bottom:0">
+    <div class="container-x">
+        <div class="stat-grid">
+            {% for s in stats %}
+            <div class="stat-cell">
+                <div class="stat-num">{% if s.prefix %}<span class="u">{{ s.prefix }}</span>{% endif %}<span data-target="{{ s.value }}" data-decimals="{{ s.decimals|default(0) }}">0</span>{% if s.suffix %}<span class="u">{{ s.suffix }}</span>{% endif %}</div>
+                <div class="stat-label">{{ s.label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Mission & quality -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="split">
+            <div>
+                <span class="eyebrow">Mission &amp; Quality Policy</span>
+                <h2>Built around the customer</h2>
+                <p class="lead">Disciplined operations, robust quality systems and continuous improvement — that is how we make customer programs easier.</p>
+                <p style="font-style:italic;color:var(--teal);font-family:var(--font-display);font-size:1.15rem">“We exist because of our customers — to make their lives happier.”</p>
+            </div>
+            <div>
+                <div class="policy-card">
+                    <h3>Our Mission</h3>
+                    <p>{{ mission }}</p>
+                </div>
+                <div class="policy-card">
+                    <h3>Quality Policy</h3>
+                    <p>{{ quality_policy }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline -->
+<section class="section section--dark">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow on-dark" style="display:block">Our Journey</span>
+            <h2 class="mx-auto-narrow">From sourcing to integrated engineering &amp; manufacturing</h2>
+        </div>
+        <div class="grid grid-2" style="align-items:start">
+            <div class="timeline">
+                {% for t in timeline[:3] %}
+                <div class="tl-item reveal"><div class="tl-year">{{ t.year }}</div><h4>{{ t.title }}</h4><p>{{ t.desc }}</p></div>
+                {% endfor %}
+            </div>
+            <div class="timeline">
+                {% for t in timeline[3:] %}
+                <div class="tl-item reveal"><div class="tl-year">{{ t.year }}</div><h4>{{ t.title }}</h4><p>{{ t.desc }}</p></div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Capacity roadmap -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Capacity Expansion Roadmap</span>
+            <h2 class="mx-auto-narrow">Investing ahead of customer demand</h2>
+            <p class="lead">By mid-2027 YOTO will more than double precision manufacturing capacity and add a dedicated assembly line.</p>
+        </div>
+        <div class="grid grid-3">
+            {% for c in capacity %}
+            <div class="feature reveal">
+                <span class="tag-soft">{{ c.when }}</span>
+                <h3 style="margin-top:.8rem;color:var(--teal)">{{ c.headline }}</h3>
+                <p style="font-weight:600;color:var(--ink);margin-bottom:.3rem">{{ c.sub }}</p>
+                <p style="color:var(--steel)">{{ c.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Locations -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Operating Locations</span>
+            <h2>Global delivery with local customer support</h2>
+        </div>
+        <div class="grid grid-4">
+            {% for l in locations %}
+            <div class="feature reveal" style="padding:1.4rem 1.4rem">
+                <div class="feature__icon" style="width:46px;height:46px">{{ icon('map-pin') }}</div>
+                <h3 style="font-size:1.1rem">{{ l.city }}</h3>
+                <p style="margin:0">{{ l.role }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Leadership -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Leadership Team</span>
+            <h2 class="mx-auto-narrow">20–30+ years across operations, supply chain, engineering and finance</h2>
+        </div>
+        <div class="grid grid-3">
+            {% for m in team %}
+            <div class="team-card reveal">
+                <div class="avatar">{{ m.initials }}</div>
+                <h4>{{ m.name }}</h4>
+                <div class="role">{{ m.role }}</div>
+                <p>{{ m.bio }}</p>
+                <a href="mailto:{{ m.email }}" class="btn-x btn-ghost-x" style="padding:.5rem 1rem;font-size:.82rem">{{ icon('mail') }} Contact</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

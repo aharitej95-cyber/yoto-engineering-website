@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero %}
+{% block content %}
+
+{{ page_hero('Infrastructure & Equipment',
+   'In-house and dedicated supplier machining capacity — VMC, CNC, HMC and VTL platforms delivering 2–20 µm precision.',
+   'Infrastructure', 'images/facility/machine-vmc.jpg') }}
+
+<!-- Plant stats -->
+<section class="stat-strip section" style="padding-bottom:0">
+    <div class="container-x">
+        <div class="stat-grid">
+            {% for s in plant_stats %}
+            <div class="stat-cell">
+                <div class="stat-num" style="font-size:clamp(1.6rem,3vw,2.2rem)">{{ s.value }}</div>
+                <div class="stat-label">{{ s.label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- In-house equipment -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block">
+            <span class="eyebrow">In-House — Kolhapur</span>
+            <h2>Owned and operated machining centres</h2>
+            <p class="lead">A modern, recently commissioned machine base spanning vertical machining and CNC turning, with through-coolant and 4th-axis capability for complex parts.</p>
+        </div>
+        <div class="table-wrap">
+            <table class="spec-table">
+                <thead>
+                    <tr><th>Type</th><th>Make</th><th>Model / Configuration</th><th>Year</th><th>Qty</th><th>Precision</th></tr>
+                </thead>
+                <tbody>
+                    {% for typ, make, model, year, qty, prec in eq_inhouse %}
+                    <tr>
+                        <td><span class="pill {{ 'cnc' if typ == 'CNC' }}">{{ typ }}</span></td>
+                        <td><b>{{ make }}</b></td>
+                        <td>{{ model }}</td>
+                        <td>{{ year }}</td>
+                        <td>{{ qty }}</td>
+                        <td>{{ prec }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Supplier equipment -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block">
+            <span class="eyebrow">Dedicated Supplier Network</span>
+            <h2>Extended capacity at qualified partner locations</h2>
+            <p class="lead">Horizontal machining, vertical turning and additional milling capacity is available through dedicated, audited supplier facilities — adding flexibility and surge capacity.</p>
+        </div>
+        <div class="table-wrap">
+            <table class="spec-table">
+                <thead>
+                    <tr><th>Type</th><th>Make</th><th>Model / Configuration</th><th>Year</th><th>Qty</th><th>Precision</th></tr>
+                </thead>
+                <tbody>
+                    {% for typ, make, model, year, qty, prec in eq_supplier %}
+                    <tr>
+                        <td><span class="pill {{ 'cnc' if typ in ('CNC','VTL') }}">{{ typ }}</span></td>
+                        <td><b>{{ make }}</b></td>
+                        <td>{{ model }}</td>
+                        <td>{{ year }}</td>
+                        <td>{{ qty }}</td>
+                        <td>{{ prec }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="stat-grid" style="margin-top:2.5rem">
+            {% for s in eq_summary %}
+            <div class="stat-cell">
+                <div class="stat-num" style="font-size:clamp(1.5rem,3vw,2rem)">{{ s.value }}</div>
+                <div class="stat-label">{{ s.label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Machine gallery -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">On the Floor</span>
+            <h2 class="mx-auto-narrow">A snapshot of the machining and programming environment</h2>
+        </div>
+        <div class="grid grid-3">
+            {% for m in machine_gallery %}
+            <div class="product-card reveal">
+                <div class="product-card__img"><img src="{{ url_for('static', filename='images/' ~ m.image) }}" alt="{{ m.title }}" loading="lazy"></div>
+                <div class="product-card__body"><h3 style="font-size:1.1rem;margin:0">{{ m.title }}</h3></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Assembly & testing infra -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Assembly & Testing Infrastructure</span>
+            <h2 class="mx-auto-narrow">Cleaning, conditioning and functional validation under one roof</h2>
+        </div>
+        <div class="grid grid-3">
+            {% for a in assembly_infra %}
+            <div class="product-card reveal">
+                <div class="product-card__img"><img src="{{ url_for('static', filename='images/' ~ a.image) }}" alt="{{ a.title }}" loading="lazy"></div>
+                <div class="product-card__body"><h3>{{ a.title }}</h3><p>{{ a.desc }}</p></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Capacity roadmap -->
+<section class="section section--dark">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow on-dark" style="display:block">Capacity Roadmap</span>
+            <h2 class="mx-auto-narrow">Scaling the footprint ahead of demand</h2>
+        </div>
+        <div class="grid grid-3">
+            {% for c in capacity %}
+            <div class="feature reveal" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)">
+                <span class="tag-soft" style="background:transparent;color:var(--amber);border-color:var(--amber)">{{ c.when }}</span>
+                <h3 style="margin-top:.8rem;color:#fff">{{ c.headline }}</h3>
+                <p style="font-weight:600;color:#D5EAF2;margin-bottom:.3rem">{{ c.sub }}</p>
+                <p style="color:#9FB2C0">{{ c.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

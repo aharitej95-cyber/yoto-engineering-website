@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, page_hero %}
+{% block content %}
+
+{{ page_hero('Quality Assurance',
+   'A CMM-led inspection backbone, disciplined quality systems and the FastQuote workflow — engineered to deliver right-first-time parts.',
+   'Quality', 'images/facility/measure-cmm.jpg') }}
+
+<!-- Measurement backbone -->
+<section class="section">
+    <div class="container-x">
+        <div class="split">
+            <div>
+                <span class="eyebrow">Measurement Backbone</span>
+                <h2>Inspection built into the process, not bolted on</h2>
+                <p class="lead">From incoming material to final dispatch, dimensional and surface verification is performed on calibrated, traceable instruments — anchored by a large-envelope coordinate measuring machine.</p>
+                <div class="table-wrap" style="margin-top:1.6rem">
+                    <table class="spec-table" style="min-width:480px">
+                        <thead><tr><th>Equipment</th><th>Purpose</th></tr></thead>
+                        <tbody>
+                            {% for eqp, purpose in qa_equipment %}
+                            <tr><td><b>{{ eqp }}</b></td><td>{{ purpose }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="split__media">
+                <div class="measure-pair">
+                    <figure class="frame measure-cmm">
+                        <img src="{{ url_for('static', filename='images/facility/measure-cmm.jpg') }}" alt="Coordinate measuring machine (CMM) — 1000 × 800 × 600 mm envelope">
+                        <figcaption>CMM · 1000 × 800 × 600 mm</figcaption>
+                    </figure>
+                    <figure class="frame measure-trimos">
+                        <img src="{{ url_for('static', filename='images/facility/measure-height.jpg') }}" alt="TRIMOS V5 vertical height measuring system">
+                        <figcaption>TRIMOS V5 · vertical precision</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quality system -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Quality Management System</span>
+            <h2 class="mx-auto-narrow">An ISO 9001 framework backed by everyday discipline</h2>
+        </div>
+        <div class="grid grid-4">
+            {% for q in qa_system %}
+            <div class="feature reveal">
+                <div class="feature__icon">{{ icon('clipboard-check') }}</div>
+                <h3 style="font-size:1.1rem">{{ q.title }}</h3>
+                <p>{{ q.desc }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- FastQuote workflow -->
+<section class="section">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">FastQuote RFQ Workflow</span>
+            <h2 class="mx-auto-narrow">From enquiry to a costed, feasible proposal — fast</h2>
+            <p class="lead">FastQuote structures every RFQ through a consistent engine, turning drawings and targets into a clear cost, feasibility and delivery view.</p>
+        </div>
+        <div class="fq">
+            <div class="fq__col">
+                <h4>Inputs</h4>
+                <ul>{% for i in fastquote.inputs %}<li>{{ i }}</li>{% endfor %}</ul>
+            </div>
+            <div class="fq__arrow">{{ icon('arrow-right') }}</div>
+            <div class="fq__col engine">
+                <h4>FastQuote Engine</h4>
+                <ul>{% for e in fastquote.engine %}<li>{{ e }}</li>{% endfor %}</ul>
+            </div>
+            <div class="fq__arrow">{{ icon('arrow-right') }}</div>
+            <div class="fq__col">
+                <h4>Outputs</h4>
+                <ul>{% for o in fastquote.outputs %}<li>{{ o }}</li>{% endfor %}</ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Two-lane delivery -->
+<section class="section section--alt">
+    <div class="container-x">
+        <div class="head-block center">
+            <span class="eyebrow" style="display:block">Two-Lane Execution</span>
+            <h2 class="mx-auto-narrow">Parallel development and delivery for predictable lead times</h2>
+        </div>
+        <div class="grid grid-2">
+            {% for lane in delivery_lanes %}
+            <div class="policy-card" style="background:var(--surface);border:1px solid var(--line);padding:1.8rem;box-shadow:var(--shadow-sm)">
+                <h3>{{ lane.title }}</h3>
+                <ul class="spec-list" style="margin-top:.8rem">
+                    {% for it in lane['items'] %}
+                    <li><span class="k">{{ icon('arrow-right') }} {{ it }}</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="center" style="margin-top:2rem">
+            <span class="eyebrow" style="display:block;margin-bottom:1rem">Delivery Terms & Warehousing</span>
+            {% for term in incoterms %}<span class="tag-soft" style="margin:.25rem">{{ term }}</span>{% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Certification callout -->
+<section class="section">
+    <div class="container-x">
+        <div class="split">
+            <div class="split__media frame">
+                <img src="{{ url_for('static', filename='images/' ~ certifications[0].image) }}" alt="ISO 9001 certificate">
+            </div>
+            <div>
+                <span class="eyebrow">Independently Certified</span>
+                <h2>{{ certifications[0].title }}</h2>
+                <p class="lead">{{ certifications[0].desc }}</p>
+                <p style="color:var(--steel)">Certified by <b>{{ certifications[0].body }}</b> for {{ certifications[0].entity }}.</p>
+                <a href="{{ url_for('certifications') }}" class="btn-x btn-teal-x" style="margin-top:1rem">View Certifications {{ icon('arrow-right') }}</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
